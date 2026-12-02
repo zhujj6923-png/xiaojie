@@ -1,0 +1,51 @@
+/* Shared, low-cost polish for every static page. */
+:root { --muted: #69677d; --rust: #ad513b; --orange: #ad513b; }
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid #d9795b;
+  outline-offset: 3px;
+}
+:where(a, button, input, select, textarea) { touch-action: manipulation; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+h1, h2, h3 { text-wrap: balance; }
+p { overflow-wrap: break-word; }
+::selection { background: #dcd7ff; color: #29283e; }
+.skip-link {
+  position: fixed;
+  z-index: 1000;
+  top: 10px;
+  left: 12px;
+  padding: 11px 16px;
+  border-radius: 6px;
+  background: #29283e;
+  color: #fff;
+  font-size: 14px;
+  transform: translateY(-160%);
+  transition: transform .18s ease;
+}
+.skip-link:focus { transform: translateY(0); }
+.navlinks { align-items: center; }
+.navlinks a, .toolnav a, .navback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+.tab, .mode, .btn { min-height: 44px; }
+.intro { font-size: 14px; }
+.panel-head p, .side p, .side-copy, .hint, .tip, .foot, .footrow, .source-note, .how-item p {
+  font-size: 12px;
+  line-height: 1.8;
+}
+@media (max-width: 600px) {
+  input:not([type="checkbox"]):not([type="radio"]), textarea, select { font-size: 16px; }
+  .intro { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
