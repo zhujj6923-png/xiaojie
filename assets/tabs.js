@@ -8,7 +8,10 @@
       const target = tabs.find(tab => tab.getAttribute('aria-controls') === id);
       if (target && target.getAttribute('aria-selected') !== 'true') target.click();
     };
-    tabs.forEach((tab, index) => {
+    const initialIndex = tabs.findIndex(tab => `#${tab.id}` === location.hash || `#${tab.dataset.tab}` === location.hash);
+    if (initialIndex >= 0) tabs[initialIndex].click();
+
+  tabs.forEach((tab, index) => {
       const panel = document.getElementById(tab.getAttribute('aria-controls'));
       if (panel) {
         panel.setAttribute('role', 'tabpanel');

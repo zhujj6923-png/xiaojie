@@ -37,7 +37,12 @@ p { overflow-wrap: break-word; }
   font-size: 12px;
   line-height: 1.8;
 }
+.swatch { position: relative; }
+.swatch-copy { display: block; width: 100%; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; }
+.swatch-copy:focus-visible { outline-offset: -3px; }
+.lock { min-width: 32px; min-height: 32px; display: grid; place-items: center; padding: 0; }
 @media (max-width: 600px) {
+  .day-count, .streak, .unit, .q-timer { font-size: 16px; }
   input:not([type="checkbox"]):not([type="radio"]), textarea, select { font-size: 16px; }
   .intro { font-size: 13px; }
 }
