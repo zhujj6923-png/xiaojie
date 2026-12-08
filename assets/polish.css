@@ -133,3 +133,43 @@ input:not([type="checkbox"]):not([type="radio"]), select, textarea,
   font-size: 12px;
 }
 .searchbox input { font-size: 14px; }
+
+/* ---- Two-level surface elevation: flat cards get a real shadow, hover lifts one step ----
+   Each page defines its own --shadow in some cases and none at all in others, so the
+   tokens below carry their own light default and only deepen when the page is dark. */
+:root {
+  --elev-1: 0 1px 2px color-mix(in srgb, var(--ink, #29283e) 7%, transparent),
+            0 6px 18px color-mix(in srgb, var(--ink, #29283e) 8%, transparent);
+  --elev-2: 0 2px 5px color-mix(in srgb, var(--ink, #29283e) 10%, transparent),
+            0 16px 40px color-mix(in srgb, var(--ink, #29283e) 13%, transparent);
+}
+[data-theme="dark"] {
+  --elev-1: 0 1px 2px #0006, 0 6px 18px #0005;
+  --elev-2: 0 2px 5px #0008, 0 16px 40px #0007;
+}
+
+/* Level 1: resting state of the flat containers that only had a 1px line */
+.idea, .player, .duel-player, .stage-card, .about,
+.resource-card:not(.primary),
+.reaction-scoreboard > div:not(.reaction-target) {
+  box-shadow: var(--elev-1);
+  transition: box-shadow .2s, transform .2s, border-color .2s, background .2s;
+}
+
+/* Level 2: only the genuinely clickable cards lift on hover, so a static
+   scoreboard or text block never looks like a button */
+.player:hover, .resource-card:not(.primary):hover {
+  box-shadow: var(--elev-2);
+  transform: translateY(-2px);
+}
+
+/* duel-player keeps its own ring when active, and its score must not jump */
+.duel-player { transition: box-shadow .2s, border-color .2s, background .2s; }
+.duel-player.active { box-shadow: 0 0 0 3px #6659bd12, var(--elev-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  .idea, .player, .duel-player, .stage-card, .about,
+  .resource-card:not(.primary),
+  .reaction-scoreboard > div:not(.reaction-target) { transition: none; }
+  .player:hover, .resource-card:not(.primary):hover { transform: none; }
+}
