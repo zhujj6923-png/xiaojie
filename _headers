@@ -1,17 +1,69 @@
-/* Only the 3D installation page needs camera and microphone (breath and
-   gesture controls). It must come before the catch-all rule: when two rules
-   set the same header, Cloudflare keeps the first value. */
-/mochi-tree/*
-  Permissions-Policy: camera=(self), microphone=(self), geolocation=(), payment=(), usb=()
+# Security headers.
+#
+# Permissions-Policy is deliberately NOT set on the catch-all rule.
+# Cloudflare Pages appends one header per matching rule instead of merging
+# them, and a browser intersects every Permissions-Policy it receives. A
+# catch-all `camera=()` therefore still denies the 3D page's breath and
+# gesture controls even when a more specific allow rule sits above it.
+# So every path that must be locked down is listed explicitly instead.
+# Unknown paths get no Permissions-Policy; they only ever serve 404.html,
+# which uses no device APIs.
 
+# Applies to every response, including the 3D page.
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+
+# The 3D installation page is the only one that needs camera and microphone
+# (breath and gesture controls).
+/mochi-tree/*
+  Permissions-Policy: camera=(self), microphone=(self), geolocation=(), payment=(), usb=()
+
+# Everything else: no device access.
+/
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+/index.html
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+/404.html
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+/favicon.svg
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cache-Control: public, max-age=86400
+
+/robots.txt
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+/sitemap.xml
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+/wangzhan
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
 
 /assets/*
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Cache-Control: public, max-age=86400
 
-/favicon.svg
-  Cache-Control: public, max-age=86400
+/chouqian/*
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+/dazhuanpan/*
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+/games/*
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+/school-site/*
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+/tools/*
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+/writing/*
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+/yule/*
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
