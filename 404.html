@@ -12,8 +12,13 @@
   <style>
     :root{--bg:#f6f4fb;--paper:#fff;--ink:#29283e;--muted:#757487;--line:#deddeb;--violet:#56499f;--orange:#de795e}
     *{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:32px 18px;background:radial-gradient(circle at 85% 12%,#fce8dd 0,transparent 30%),radial-gradient(circle at 8% 75%,#e8e4fa 0,transparent 32%),var(--bg);color:var(--ink);font-family:Inter,"Noto Sans SC","Microsoft YaHei",sans-serif}
-    main{width:min(760px,100%);text-align:center;position:relative}.card{position:relative;overflow:hidden;padding:64px 36px 54px;background:color-mix(in srgb,var(--paper) 90%,transparent);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 70px #302a6514}.card:before{content:"";position:absolute;width:240px;height:240px;border:1px solid #56499f18;border-radius:50%;right:-90px;top:-110px;box-shadow:0 0 0 28px #56499f08,0 0 0 58px #56499f06}.number{font:500 clamp(84px,18vw,150px)/1 Georgia,serif;letter-spacing:-.05em;color:var(--violet);margin:0}.eyebrow{font:11px "Courier New",monospace;letter-spacing:.2em;color:var(--orange);margin-bottom:22px}h1{font:500 30px/1.4 Georgia,"Noto Serif SC",serif;margin:22px 0 12px}.intro{color:var(--muted);font-size:15px;line-height:1.9;margin:0 auto 28px;max-width:480px}.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 19px;border:1px solid var(--violet);border-radius:8px;background:var(--violet);color:#fff;text-decoration:none;font-size:13px;transition:transform .18s,box-shadow .18s}.button:hover{transform:translateY(-2px);box-shadow:0 9px 22px #56499f28}.button.secondary{background:transparent;color:var(--violet);border-color:var(--line)}.home-note{margin-top:25px;color:var(--muted);font:11px "Courier New",monospace;letter-spacing:.12em}@media(max-width:520px){.card{padding:46px 20px 40px;border-radius:14px}h1{font-size:25px}.intro{font-size:14px}.actions{flex-direction:column}.button{width:100%;min-height:48px}}
-  </style>
+    main{width:min(760px,100%);text-align:center;position:relative}.card{position:relative;overflow:hidden;padding:64px 36px 54px;background:color-mix(in srgb,var(--paper) 90%,transparent);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 70px #302a6514}.card:before{content:"";position:absolute;width:240px;height:240px;border:1px solid #56499f18;border-radius:50%;right:-90px;top:-110px;box-shadow:0 0 0 28px #56499f08,0 0 0 58px #56499f06}.number{font:500 clamp(84px,18vw,150px)/1 Georgia,serif;letter-spacing:-.05em;color:var(--violet);margin:0}.eyebrow{font:11px "Courier New",monospace;letter-spacing:.2em;color:var(--orange);margin-bottom:22px}h1{font:500 30px/1.4 Georgia,"Noto Serif SC",serif;margin:22px 0 12px}.intro{color:var(--muted);font-size:15px;line-height:1.9;margin:0 auto 28px;max-width:480px}.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 19px;border:1px solid var(--violet);border-radius:8px;background:var(--violet);color:#fff;text-decoration:none;font-size:13px;transition:transform .18s,box-shadow .18s}.button:hover{transform:translateY(-2px);box-shadow:0 9px 22px #56499f28}.button.secondary{background:transparent;color:var(--violet);border-color:var(--line)}.home-note{margin-top:25px;color:var(--muted);font:11px "Courier New",monospace;letter-spacing:.12em}.more{margin-top:26px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 14px;font-size:13px}.more-label{color:var(--muted);font:11px "Courier New",monospace;letter-spacing:.12em}.more a{color:var(--violet);text-decoration:none;border-bottom:1px solid transparent;padding:4px 2px;transition:border-color .18s}.more a:hover{border-bottom-color:var(--violet)}.more a:focus-visible{outline:2px solid var(--violet);outline-offset:3px;border-radius:4px}@media(max-width:520px){.card{padding:46px 20px 40px;border-radius:14px}h1{font-size:25px}.intro{font-size:14px}.actions{flex-direction:column}.button{width:100%;min-height:48px}.more{gap:6px 12px;font-size:13px}}
+
+/* 可读性兜底：正文最小 12px */
+.eyebrow{font-size:12px}
+.more-label{font-size:12px}
+.home-note{font-size:12px}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">跳到主要内容</a>
@@ -23,7 +28,14 @@
       <p class="number" aria-hidden="true">404</p>
       <h1 id="not-found-title">这一页暂时走丢了。</h1>
       <p class="intro">链接可能已经变化，也可能只是多打了一个字符。没关系，回到主页，继续看看文字、小游戏和日常小工具。</p>
-      <div class="actions"><a class="button" href="/">返回小杰主页　→</a><a class="button secondary" href="/games/">去小游戏室</a><a class="button secondary" href="/tools/">打开小工具箱</a></div>
+      <div class="actions"><a class="button" href="/">返回小杰主页　→</a><a class="button secondary" href="/yule/">去娱乐游戏</a><a class="button secondary" href="/games/">去小游戏室</a><a class="button secondary" href="/tools/">打开小工具箱</a></div>
+      <nav class="more" aria-label="其他页面">
+        <span class="more-label">也可以直接去</span>
+        <a href="/writing/">写作题目</a>
+        <a href="/chouqian/">灵感签</a>
+        <a href="/dazhuanpan/">大转盘</a>
+        <a href="/mochi-tree/">麻薯树</a>
+      </nav>
     </section>
     <div class="home-note">小杰 · 事以密成，言以泄败</div>
   </main>

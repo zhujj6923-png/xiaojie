@@ -54,3 +54,82 @@ p { overflow-wrap: break-word; }
     transition-duration: .01ms !important;
   }
 }
+
+/* ---- Unified sub-page navigation and footer links ---- */
+.sitenav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.sitenav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 6px 2px;
+}
+.sitenav a:hover { color: var(--green, var(--violet, #56499f)); }
+.sitenav a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--green, var(--violet, #56499f));
+}
+.footlinks {
+  flex: 1 0 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  font-size: 12px;
+}
+.footlinks a { display: inline-flex; align-items: center; min-height: 44px; }
+.footlinks a:hover { color: var(--green, var(--violet, #56499f)); }
+.footrow, .footinner, .footerinner, .footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 18px;
+}
+@media (max-width: 760px) {
+  .nav, .top {
+    height: auto;
+    min-height: 60px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+  }
+  .sitenav { width: 100%; justify-content: flex-start; }
+}
+
+/* ---- Border contrast: keep each page's hue, raise it towards the ink ---- */
+:root {
+  --line-strong: color-mix(in srgb, var(--line) 55%, var(--ink));
+  --line-mid: color-mix(in srgb, var(--line) 72%, var(--ink));
+}
+input:not([type="checkbox"]):not([type="radio"]), select, textarea,
+.select, .choice, .tab, .swatch { border-color: var(--line-strong); }
+.card, .panel, .resource-card, .idea, .player, .duel-player,
+.reaction-scoreboard > div { border-color: var(--line-mid); }
+
+/* ---- Readability floor: supporting text never below 12px ---- */
+.eyebrow, .kicker, .chip, .rule, .number, .count, .stamp, .label,
+.category-label, .timer-label, .save-status, .privacy, .small-head span,
+.source-links a, .stat small, .duel-player small, .duel-result label,
+.duel-history, .duel-mid, .duel-vs, .duel-inputs label, .quiz-kicker,
+.quiz-bottom, .result-kind, .q-label, .q-count, .export, .swatch-meta small,
+.fieldlabel, .checkrow, .idea span, .lower-head span, .date, .empty-copy,
+.prompt, .tab small, .notice, .links, .toolnav, .meta, .tag, .post-date,
+.readtime, .section-sub, .daily-label, .daily-count, .post-art span,
+.tools-title span, .stage-card span, .resource-card em, .about-label,
+.article-meta, .result-count, .cover-overline, .cover-foot, .cover-caption,
+.brandtag, .about-links, .read-link, .filter, .hero-note, .template-note,
+.garden-intro, .garden-link, .button-outline, .panel-head p, .side p,
+.side-copy, .how-item p, .source-note, .hint, .tip, .foot, .footrow,
+.footer, .footerinner, .footer-inner, footer {
+  font-size: 12px;
+}
+.searchbox input { font-size: 14px; }

@@ -18,7 +18,12 @@
     @media(max-width:760px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.intro{padding-top:39px}.prompt-text{font-size:20px}.writebox textarea{min-height:180px}}
     @media(max-width:520px){.wrap{width:calc(100% - 26px)}.nav{height:61px}.navlinks{gap:11px;font-size:10px}.brand{font-size:14px}.mark{width:28px;height:28px}.intro{padding:34px 0 16px}.intro p{font-size:11px}.layout{padding-top:10px;gap:10px}.promptbox{padding:18px 17px 19px;min-height:0}.prompt-text{font-size:19px;line-height:1.7;margin:23px 0 12px}.prompt-tip{max-width:85%}.actions{flex-wrap:wrap}.actions .btn{padding:9px 10px}.btn.primary{padding:10px 13px}.categories,.timer,.writebox,.side-card{padding:14px}.chips{gap:6px}.chip{padding:7px 9px;font-size:8px}.timer-value{font-size:27px}.timer-controls .btn{padding:8px 9px}.side{grid-template-columns:1fr}.writebox textarea{min-height:185px;font-size:12px}.write-footer{align-items:flex-start;flex-direction:column}.write-actions{width:100%}.write-actions .btn{flex:1}.footer-inner{flex-direction:column}.promptbox:before{font-size:48px;right:8px;top:6px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
-  </style>
+
+/* 可读性兜底：正文最小 12px */
+.prompt-tip{font-size:12px}
+.btn{font-size:12px}
+.time-option{font-size:12px}
+</style>
   <link rel="canonical" href="https://fujianxinxi.dpdns.org/writing/" />
   <meta property="og:type" content="website" /><meta property="og:locale" content="zh_CN" /><meta property="og:site_name" content="小杰 · 慢慢写" />
   <meta property="og:title" content="随机写作题目 · 小杰" /><meta property="og:description" content="从观察、回忆、感官和想象出发，给写作一个轻松的起点。" /><meta property="og:url" content="https://fujianxinxi.dpdns.org/writing/" /><meta property="og:image" content="https://fujianxinxi.dpdns.org/assets/social-card.png" />
@@ -27,7 +32,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main-content">跳到主要内容</a>
-  <header class="wrap nav"><a class="brand" href="/"><span class="mark">杰</span>小杰 · 随手写</a><nav class="navlinks" aria-label="主导航"><a href="/">博客首页</a><a href="/chouqian/">灵感签</a></nav></header>
+  <header class="wrap nav"><a class="brand" href="/"><span class="mark">杰</span>小杰 · 写作题目</a><nav class="sitenav" aria-label="主导航"><a href="/">首页</a><a href="/tools/">工具</a><a href="/games/">游戏</a><a href="/yule/">娱乐</a><a href="/writing/" aria-current="page">写作</a><a href="/chouqian/">灵感签</a></nav></header>
   <main class="wrap" id="main-content" tabindex="-1">
     <section class="intro"><div class="eyebrow">A PROMPT TO GET YOU STARTED</div><h1>随机写作题目</h1><p>不用等灵感完整出现。挑一个问题，写下想到的第一句话；写几分钟，也算开始。</p><span class="rule">观察 · 回忆 · 想象 · 自我探索 · 60 个写作起点</span></section>
     <div class="layout">
@@ -40,7 +45,7 @@
       <aside class="side"><section class="panel side-card"><h2 class="side-title">我的收藏</h2><div class="favorites" id="favorites"><p class="fav-empty">喜欢的题目可以点“收藏”，之后从这里继续写。</p></div></section><section class="panel side-card tip-card"><h2 class="side-title">给写作的小提示</h2><p>先别急着修改。设一个短计时，连续写下脑海里的内容；结束后再挑出想保留的部分。你也可以从不同感官观察一个熟悉的地方，或换个叙述角度重写一段记忆。</p><div class="source-links"><a href="https://www.open.edu/openlearn/history-the-arts/creative-writing/writing-what-you-know/content-section-3.1" target="_blank" rel="noopener">开放大学：用感官写作 ↗</a><a href="https://libguides.cam.ac.uk/reflectivepracticetoolkit/freewriting" target="_blank" rel="noopener">剑桥大学：自由书写练习 ↗</a><a href="https://www.nationalwritingproject.uk/exercises-starting-threethings" target="_blank" rel="noopener">National Writing Project：三件事练习 ↗</a></div></section><p class="panel side-card privacy">你的草稿和收藏仅保存于当前浏览器，不会上传到网站服务器。清除浏览器数据后，本地内容可能会消失。</p></aside>
     </div>
   </main>
-  <footer class="footer"><div class="wrap footer-inner"><span>小杰 · 事以密成，言以泄败</span><span>题目为原创整理的写作练习，不构成专业建议。</span></div></footer><div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <footer class="footer"><div class="wrap footer-inner"><span>小杰 · 事以密成，言以泄败</span><span>题目为原创整理的写作练习，不构成专业建议。</span><nav class="footlinks" aria-label="页脚导航"><a href="/">首页</a><a href="/tools/">小工具箱</a><a href="/games/">小游戏室</a><a href="/yule/">娱乐游戏</a><a href="/dazhuanpan/">大转盘</a><a href="/writing/" aria-current="page">写作题目</a><a href="/chouqian/">每日灵感签</a></nav></div></footer><div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
     const prompts=[
       ['观察日常','描述今天你注意到的一种颜色。它出现在哪里，让你想起什么？'],['观察日常','写下你此刻所在空间里最不起眼的一件东西，并想象它的来历。'],['观察日常','回忆今天路上看到的一个陌生人，只写你确实观察到的细节。'],['观察日常','选择窗外的一处景象，用三种不同的比喻来描写。'],['观察日常','写一个平常的动作：烧水、穿鞋或等电梯，把它写得像一场小冒险。'],['观察日常','找出今天听到的一种声音，描述它从出现到消失的过程。'],['观察日常','描写一间熟悉的房间，重点写一个最近才发现的细节。'],['观察日常','写下今天的一次等待。那几分钟里，你的注意力去了哪里？'],['观察日常','观察一个物件的磨损、折痕或褪色，推想它经历过什么。'],['观察日常','给今天的天气写一段不出现天气名称的描述。'],
