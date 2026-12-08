@@ -1,11 +1,14 @@
+/* Only the 3D installation page needs camera and microphone (breath and
+   gesture controls). It must come before the catch-all rule: when two rules
+   set the same header, Cloudflare keeps the first value. */
+/mochi-tree/*
+  Permissions-Policy: camera=(self), microphone=(self), geolocation=(), payment=(), usb=()
+
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
-
-/mochi-tree/*
-  Permissions-Policy: camera=(self), microphone=(self), geolocation=(), payment=(), usb=()
 
 /assets/*
   Cache-Control: public, max-age=86400
