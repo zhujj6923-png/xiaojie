@@ -4,6 +4,9 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
 
+/mochi-tree/*
+  Permissions-Policy: camera=(self), microphone=(self), geolocation=(), payment=(), usb=()
+
 /assets/*
   Cache-Control: public, max-age=86400
 

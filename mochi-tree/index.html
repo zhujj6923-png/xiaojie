@@ -4,7 +4,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>MochiTree — Spatial Soft-Body Installation</title>
+  <title>麻薯树 MochiTree · 3D 软萌许愿树 — 小杰</title>
+  <meta name="description" content="一棵会随风摆动的 3D 麻薯许愿树：写下心愿挂上枝头、挤软萌挂件、切换星云与镜湖空间，还能用吹气与手势操控。">
+  <meta property="og:title" content="麻薯树 MochiTree · 3D 软萌许愿树">
+  <meta property="og:description" content="写下心愿、挂上枝头，看麻薯们随风轻轻摆动。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="小杰 · 慢慢写">
   <script src="assets/three.min.js"></script>
   <script src="assets/confetti.browser.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js"></script>
@@ -133,6 +139,86 @@
     #spatialToast.visible {
       opacity: 1;
       transform: translate3d(-50%, 0, 0) scaleX(1);
+    }
+
+    /* Exit link back to the rest of the site (top-left, below the control island) */
+    #siteExitLink {
+      position: fixed;
+      top: clamp(60px, 8.2vh, 78px);
+      left: clamp(14px, 2.2vw, 26px);
+      z-index: 17;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 36px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: rgba(18, 19, 28, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      color: rgba(255, 252, 244, 0.92);
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: opacity 0.45s var(--ease-silk), transform 0.3s var(--ease-spring), border-color 0.2s ease, background 0.2s ease;
+    }
+
+    #siteExitLink:hover,
+    #siteExitLink:focus-visible {
+      border-color: rgba(247, 206, 70, 0.6);
+      background: rgba(24, 25, 36, 0.8);
+      transform: translateY(-1px);
+    }
+
+    #siteExitLink:focus-visible {
+      outline: 3px solid #f7ce46;
+      outline-offset: 3px;
+    }
+
+    body.zen-idle #siteExitLink:not(:hover):not(:focus-visible) {
+      opacity: 0.4;
+    }
+
+    /* Readable status pill for camera / microphone feedback */
+    #spatialNotice {
+      position: fixed;
+      top: clamp(60px, 8.2vh, 78px);
+      left: 50%;
+      z-index: 49;
+      max-width: min(420px, calc(100vw - 32px));
+      padding: 9px 15px;
+      border-radius: 14px;
+      background: rgba(16, 18, 28, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      color: rgba(255, 252, 244, 0.96);
+      font-size: 13px;
+      line-height: 1.55;
+      letter-spacing: 0.01em;
+      text-align: center;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate3d(-50%, -6px, 0) scale(0.97);
+      transition: opacity 0.24s ease, transform 0.3s var(--ease-spring);
+    }
+
+    #spatialNotice.visible {
+      opacity: 1;
+      transform: translate3d(-50%, 0, 0) scale(1);
+    }
+
+    #spatialNotice[data-tone="error"] {
+      border-color: rgba(247, 150, 120, 0.62);
+    }
+
+    #spatialNotice[data-tone="ok"] {
+      border-color: rgba(150, 222, 170, 0.55);
     }
 
     /* Zen Auto-Dim on Idle */
@@ -1542,6 +1628,13 @@
     }
 
     @media (max-width: 680px) {
+      #siteExitLink {
+        top: 52px;
+        left: 12px;
+        min-height: 32px;
+        padding: 6px 11px;
+        font-size: 12px;
+      }
       #installationIsland {
         top: 10px;
         left: 12px;
@@ -1590,6 +1683,8 @@
   </div>
 
   <!-- Wordless Ambient Feedback Aura & Apple Vision Micro-HUD Tooltip -->
+  <a id="siteExitLink" href="/yule/" aria-label="返回娱乐游戏列表"><span aria-hidden="true">←</span><span>返回娱乐游戏</span></a>
+  <div id="spatialNotice" role="status" aria-live="polite" aria-hidden="true"></div>
   <div id="spatialToast" aria-hidden="true"></div>
   <div id="appleHudTooltip" role="tooltip" aria-hidden="true"></div>
 
@@ -2028,6 +2123,33 @@
 
       const auraEl = document.getElementById('spatialToast');
       let auraTimer = null;
+      const noticeEl = document.getElementById('spatialNotice');
+      let noticeTimer = null;
+      function showNotice(text, tone) {
+        if (!noticeEl || !text) return;
+        noticeEl.textContent = text;
+        noticeEl.dataset.tone = tone || 'info';
+        noticeEl.setAttribute('aria-hidden', 'false');
+        noticeEl.classList.add('visible');
+        if (noticeTimer) clearTimeout(noticeTimer);
+        noticeTimer = setTimeout(() => {
+          noticeEl.classList.remove('visible');
+          noticeEl.setAttribute('aria-hidden', 'true');
+        }, 5200);
+      }
+      function mediaErrorText(err, what) {
+        const name = err && err.name;
+        if (name === 'NotAllowedError' || name === 'SecurityError') {
+          return what + '权限被拒绝。请在浏览器地址栏左侧的锁形图标里允许访问后重试。';
+        }
+        if (name === 'NotFoundError' || name === 'OverconstrainedError') {
+          return '没有检测到可用的' + what + '设备。';
+        }
+        if (name === 'NotReadableError') {
+          return what + '正被其他程序占用，请先关闭占用它的应用。';
+        }
+        return what + '无法启动，请检查浏览器权限后重试。';
+      }
       function pulseAura() {
         if (!auraEl) return;
         auraEl.classList.add('visible');
@@ -4684,7 +4806,10 @@
         }
 
         triggerBreezeSway();
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showNotice('当前浏览器不支持麦克风检测，仍可用拖拽和点击让树摆动。', 'error');
+          return;
+        }
 
         try {
           breathStream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -4709,7 +4834,16 @@
             breathRaf = requestAnimationFrame(pollBreath);
           };
           breathRaf = requestAnimationFrame(pollBreath);
-        } catch (_) {}
+          showNotice('麦克风已开启：对着话筒吹一口气，树会跟着摇摆。', 'ok');
+        } catch (err) {
+          if (breathStream) {
+            breathStream.getTracks().forEach((tr) => tr.stop());
+            breathStream = null;
+          }
+          state.breathEnabled = false;
+          breathBtn.classList.remove('active');
+          showNotice(mediaErrorText(err, '麦克风'), 'error');
+        }
       });
 
       // Photo Upload
@@ -5003,7 +5137,14 @@
           return;
         }
 
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof window.Hands !== 'function') return;
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showNotice('当前浏览器不支持摄像头手势识别。', 'error');
+          return;
+        }
+        if (typeof window.Hands !== 'function') {
+          showNotice('手势识别模块尚未加载完成，请稍后重试。', 'error');
+          return;
+        }
 
         try {
           camStream = await navigator.mediaDevices.getUserMedia({ video: { width: 320, height: 240 } });
@@ -5048,7 +5189,17 @@
             gestureRaf = requestAnimationFrame(loop);
           };
           gestureRaf = requestAnimationFrame(loop);
-        } catch (_) {}
+          showNotice('摄像头已开启：张开手掌切到星云，握拳回到松树。', 'ok');
+        } catch (err) {
+          if (camStream) {
+            camStream.getTracks().forEach((tr) => tr.stop());
+            camStream = null;
+          }
+          state.gestureEnabled = false;
+          gestureBtn.classList.remove('active');
+          handHud.classList.remove('visible');
+          showNotice(mediaErrorText(err, '摄像头'), 'error');
+        }
       });
 
       // =========================================================================
