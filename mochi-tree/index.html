@@ -1554,6 +1554,15 @@
       -webkit-user-select: text;
     }
 
+    .glass-glyph-btn:focus-visible,
+    input[type="range"].apple-slider:focus-visible,
+    .card-input-line:focus-visible,
+    .card-textarea:focus-visible {
+      outline: 3px solid #f8ce46;
+      outline-offset: 3px;
+      box-shadow: 0 0 0 5px #1d1d1f;
+    }
+
     .card-footer-actions {
       margin-top: 14px;
       display: flex;
@@ -1736,14 +1745,14 @@
         <span id="nailongCountNum">64</span>
       </span>
 
-      <div class="pose-seg-track" role="tablist" aria-label="Arrangement">
-        <button type="button" class="nailong-pose-btn active" data-pose="hang" aria-label="Organic Hang">
+      <div class="pose-seg-track" role="group" aria-label="Arrangement">
+        <button type="button" class="nailong-pose-btn active" data-pose="hang" aria-label="Organic Hang" aria-pressed="true">
           <svg viewBox="0 0 24 24"><path d="M12 3v5"/><circle cx="12" cy="14" r="5"/></svg>
         </button>
-        <button type="button" class="nailong-pose-btn" data-pose="neat" aria-label="Symmetric Grid">
+        <button type="button" class="nailong-pose-btn" data-pose="neat" aria-label="Symmetric Grid" aria-pressed="false">
           <svg viewBox="0 0 24 24"><circle cx="7" cy="7" r="2"/><circle cx="17" cy="7" r="2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
         </button>
-        <button type="button" class="nailong-pose-btn" data-pose="stack" aria-label="Tower Stack">
+        <button type="button" class="nailong-pose-btn" data-pose="stack" aria-label="Tower Stack" aria-pressed="false">
           <svg viewBox="0 0 24 24"><ellipse cx="12" cy="7" rx="5" ry="2.2"/><ellipse cx="12" cy="12" rx="6" ry="2.4"/><ellipse cx="12" cy="17" rx="7" ry="2.6"/></svg>
         </button>
       </div>
@@ -1966,20 +1975,20 @@
 
   <!-- Bottom Floating Pure-Icon Spatial Dock -->
   <nav id="spatialControlDock" aria-label="Spatial Modes & Character Controls">
-    <div class="dock-group" role="tablist" aria-label="Modes">
-      <button type="button" class="spatial-mode-btn active" data-mode="tree" aria-label="Tree">
+    <div class="dock-group" role="group" aria-label="Modes">
+      <button type="button" class="spatial-mode-btn active" data-mode="tree" aria-label="Tree" aria-pressed="true">
         <svg viewBox="0 0 24 24"><polygon points="12 2.5 5.5 12.5 9.2 12.5 6 19.5 18 19.5 14.8 12.5 18.5 12.5 12 2.5"/><line x1="12" y1="19.5" x2="12" y2="22"/></svg>
       </button>
-      <button type="button" class="spatial-mode-btn" data-mode="heart" aria-label="Heart">
+      <button type="button" class="spatial-mode-btn" aria-pressed="false" data-mode="heart" aria-label="Heart">
         <svg viewBox="0 0 24 24"><path d="M12 20.5s-7-4.4-8.8-9.2A5.1 5.1 0 0 1 12 6a5.1 5.1 0 0 1 8.8 5.3c-1.8 4.8-8.8 9.2-8.8 9.2z"/></svg>
       </button>
-      <button type="button" class="spatial-mode-btn" data-mode="scatter" aria-label="Mirror Lake">
+      <button type="button" class="spatial-mode-btn" aria-pressed="false" data-mode="scatter" aria-label="Mirror Lake">
         <svg viewBox="0 0 24 24"><ellipse cx="12" cy="14" rx="8.5" ry="3.8"/><ellipse cx="12" cy="14" rx="4" ry="1.6"/><circle cx="12" cy="7.5" r="1.5"/></svg>
       </button>
-      <button type="button" class="spatial-mode-btn" data-mode="nebula" aria-label="Constellation">
+      <button type="button" class="spatial-mode-btn" aria-pressed="false" data-mode="nebula" aria-label="Constellation">
         <svg viewBox="0 0 24 24"><path d="M12 3l2.1 6.4L20.5 11.5l-6.4 2.1L12 20l-2.1-6.4L3.5 11.5l6.4-2.1L12 3z"/></svg>
       </button>
-      <button type="button" class="spatial-mode-btn" data-mode="vortex" aria-label="Orbit">
+      <button type="button" class="spatial-mode-btn" aria-pressed="false" data-mode="vortex" aria-label="Orbit">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.6"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(-24 12 12)"/></svg>
       </button>
     </div>
@@ -4105,10 +4114,14 @@
 
       function syncNavigationUI() {
         document.querySelectorAll('.spatial-mode-btn').forEach((btn) => {
-          btn.classList.toggle('active', btn.dataset.mode === state.spatialMode);
+          const active = btn.dataset.mode === state.spatialMode;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-pressed', String(active));
         });
         document.querySelectorAll('.nailong-pose-btn').forEach((btn) => {
-          btn.classList.toggle('active', btn.dataset.pose === state.nailongPose);
+          const active = btn.dataset.pose === state.nailongPose;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-pressed', String(active));
         });
 
         document.body.classList.toggle('gather-active', state.spatialMode === 'tree' && state.gatherActive);
@@ -4347,6 +4360,22 @@
         }
       });
 
+      leverKnob.addEventListener('keydown', (e) => {
+        const current = Math.round(state.leverPull * 100);
+        let next;
+        if (e.key === 'ArrowUp' || e.key === 'ArrowRight') next = Math.min(100, current + 10);
+        else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') next = Math.max(0, current - 10);
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = 100;
+        else return;
+        e.preventDefault();
+        e.stopPropagation();
+        wakeUI();
+        SoundEngine.unlockAndEnable();
+        updateLeverVisuals(next / 100);
+        if (next >= 88 && current < 88) dispenseNewMochiOntoTree();
+      });
+
       function runAnimatedLeverDispense() {
         wakeUI();
         SoundEngine.unlockAndEnable();
@@ -4382,6 +4411,17 @@
       const slideFill = document.getElementById('slideToGatherFill');
       let slidingGather = false;
 
+      function updateSlideGatherVisuals(pct) {
+        const value = clamp(pct, 0, 1);
+        const rect = slideTrack.getBoundingClientRect();
+        const maxX = Math.max(36, rect.width - 36);
+        const dx = value * maxX;
+        state.slideGatherPos = dx;
+        slideThumb.style.transform = `translateX(${dx}px)`;
+        slideFill.style.width = `${value * 100}%`;
+        slideTrack.setAttribute('aria-valuenow', String(Math.round(value * 100)));
+      }
+
       slideThumb.addEventListener('pointerdown', (e) => {
         e.stopPropagation();
         wakeUI();
@@ -4396,12 +4436,11 @@
         const maxX = Math.max(36, rect.width - 36);
         const dx = clamp(e.clientX - rect.left - 18, 0, maxX);
         const pct = dx / maxX;
-        slideThumb.style.transform = `translateX(${dx}px)`;
-        slideFill.style.width = `${pct * 100}%`;
+        updateSlideGatherVisuals(pct);
         if (pct >= 0.86) {
           slidingGather = false;
-          slideThumb.style.transform = 'translateX(0px)';
-          slideFill.style.width = '0%';
+          updateSlideGatherVisuals(0);
+          state.slideGatherVel = 0;
           setGatherParty(true);
         }
       });
@@ -4412,6 +4451,28 @@
           const m = /translateX\(([\d.]+)px\)/.exec(slideThumb.style.transform || '');
           state.slideGatherPos = m ? parseFloat(m[1]) : 0;
           state.slideGatherVel = -120;
+        }
+      });
+
+      slideTrack.addEventListener('keydown', (e) => {
+        const current = Number(slideTrack.getAttribute('aria-valuenow')) || 0;
+        let next;
+        if (e.key === 'ArrowUp' || e.key === 'ArrowRight') next = Math.min(100, current + 10);
+        else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') next = Math.max(0, current - 10);
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = 100;
+        else return;
+        e.preventDefault();
+        e.stopPropagation();
+        wakeUI();
+        SoundEngine.unlockAndEnable();
+        if (next >= 86) {
+          updateSlideGatherVisuals(0);
+          state.slideGatherVel = 0;
+          setGatherParty(true);
+        } else {
+          updateSlideGatherVisuals(next / 100);
+          state.slideGatherVel = 0;
         }
       });
 
@@ -5462,8 +5523,11 @@
       }, { passive: false });
 
       window.addEventListener('keydown', (e) => {
-        const tag = (e.target && e.target.tagName) || '';
-        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        if (e.repeat) return;
+        const target = e.target;
+        const tag = (target && target.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        if (target && target.closest && target.closest('a, button, [contenteditable], [role="button"], [role="link"], [role="slider"], [role="tab"], [role="menuitem"], [role="option"]')) return;
         if (e.code === 'Space') {
           e.preventDefault();
           runAnimatedLeverDispense();
@@ -5588,6 +5652,7 @@
           slideThumb.style.transform = `translateX(${state.slideGatherPos.toFixed(1)}px)`;
           const rectW = Math.max(36, slideTrack.clientWidth - 36);
           slideFill.style.width = `${clamp((state.slideGatherPos / rectW) * 100, 0, 100).toFixed(1)}%`;
+          slideTrack.setAttribute('aria-valuenow', String(Math.round(clamp(state.slideGatherPos / rectW, 0, 1) * 100)));
         }
 
         if (state.nozzleVis > 0.01) {
