@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>小杰 · 慢慢写</title>
+  <link>https://fujianxinxi.dpdns.org/</link>
+  <description>记录观察、灵感与正在学习的事，也收集一些轻松的小游戏和日常工具。</description>
+  <language>zh-CN</language>
+  <lastBuildDate>Tue, 10 Nov 2026 00:00:00 +0000</lastBuildDate>
+  <atom:link href="https://fujianxinxi.dpdns.org/feed.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>每一个新开始，都可以很小</title>
+    <link>https://fujianxinxi.dpdns.org/#start</link>
+    <guid isPermaLink="false">start</guid>
+    <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
+    <category>灵感</category>
+    <description>不必等到准备充分、时间完整、状态正好。很多时候，真正的开始只需要一个很小的动作。</description>
+  </item>
+  <item>
+    <title>给注意力留一块空地</title>
+    <link>https://fujianxinxi.dpdns.org/#space</link>
+    <guid isPermaLink="false">space</guid>
+    <pubDate>Sun, 08 Nov 2026 00:00:00 +0000</pubDate>
+    <category>日常</category>
+    <description>空出来的时间不一定要马上填满。有时，一点安静正是想法出现的地方。</description>
+  </item>
+  <item>
+    <title>灵感不是等来的</title>
+    <link>https://fujianxinxi.dpdns.org/#spark</link>
+    <guid isPermaLink="false">spark</guid>
+    <pubDate>Fri, 06 Nov 2026 00:00:00 +0000</pubDate>
+    <category>灵感</category>
+    <description>灵感更像一扇偶尔打开的门，而好奇心是让我们走到门边的那几步。</description>
+  </item>
+  <item>
+    <title>把“我不会”换成“我还没试过”</title>
+    <link>https://fujianxinxi.dpdns.org/#learn</link>
+    <guid isPermaLink="false">learn</guid>
+    <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
+    <category>学习</category>
+    <description>一句话的变化，可能让遇到的困难从结论变成问题，再变成一次小小的尝试。</description>
+  </item>
+  <item>
+    <title>散步时，不妨抬头看看</title>
+    <link>https://fujianxinxi.dpdns.org/#walk</link>
+    <guid isPermaLink="false">walk</guid>
+    <pubDate>Thu, 29 Oct 2026 00:00:00 +0000</pubDate>
+    <category>观察</category>
+    <description>熟悉的路并没有变，只是我们偶尔走得太快，错过了它正在发生的细节。</description>
+  </item>
+  <item>
+    <title>写下今天的一件小事</title>
+    <link>https://fujianxinxi.dpdns.org/#record</link>
+    <guid isPermaLink="false">record</guid>
+    <pubDate>Sun, 25 Oct 2026 00:00:00 +0000</pubDate>
+    <category>日常</category>
+    <description>不需要写成日记。只要记住一个细节，今天就有了一个可以回来的地方。</description>
+  </item>
+</channel>
+</rss>

@@ -40,8 +40,9 @@
 /sitemap.xml
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
 
-/wangzhan
+/feed.xml
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Content-Type: application/rss+xml; charset=utf-8
 
 /assets/*
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
