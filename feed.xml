@@ -5,55 +5,55 @@
   <link>https://fujianxinxi.dpdns.org/</link>
   <description>记录观察、灵感与正在学习的事，也收集一些轻松的小游戏和日常工具。</description>
   <language>zh-CN</language>
-  <lastBuildDate>Tue, 10 Nov 2026 00:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0000</lastBuildDate>
   <atom:link href="https://fujianxinxi.dpdns.org/feed.xml" rel="self" type="application/rss+xml" />
   <item>
-    <title>每一个新开始，都可以很小</title>
+    <title>把目标拆到今天能完成的大小</title>
     <link>https://fujianxinxi.dpdns.org/#start</link>
     <guid isPermaLink="false">start</guid>
-    <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
+    <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
     <category>灵感</category>
-    <description>不必等到准备充分、时间完整、状态正好。很多时候，真正的开始只需要一个很小的动作。</description>
+    <description>远大的想法让人兴奋，但只有能被今天完成的步骤，才真正算数。</description>
   </item>
   <item>
-    <title>给注意力留一块空地</title>
-    <link>https://fujianxinxi.dpdns.org/#space</link>
-    <guid isPermaLink="false">space</guid>
-    <pubDate>Sun, 08 Nov 2026 00:00:00 +0000</pubDate>
+    <title>坚持不是咬牙硬撑</title>
+    <link>https://fujianxinxi.dpdns.org/#keep</link>
+    <guid isPermaLink="false">keep</guid>
+    <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
     <category>日常</category>
-    <description>空出来的时间不一定要马上填满。有时，一点安静正是想法出现的地方。</description>
+    <description>把阻力变小，比用意志力硬顶更可靠。</description>
   </item>
   <item>
-    <title>灵感不是等来的</title>
-    <link>https://fujianxinxi.dpdns.org/#spark</link>
-    <guid isPermaLink="false">spark</guid>
-    <pubDate>Fri, 06 Nov 2026 00:00:00 +0000</pubDate>
-    <category>灵感</category>
-    <description>灵感更像一扇偶尔打开的门，而好奇心是让我们走到门边的那几步。</description>
-  </item>
-  <item>
-    <title>把“我不会”换成“我还没试过”</title>
-    <link>https://fujianxinxi.dpdns.org/#learn</link>
-    <guid isPermaLink="false">learn</guid>
-    <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
+    <title>一次失败只是一次数据</title>
+    <link>https://fujianxinxi.dpdns.org/#fail</link>
+    <guid isPermaLink="false">fail</guid>
+    <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
     <category>学习</category>
-    <description>一句话的变化，可能让遇到的困难从结论变成问题，再变成一次小小的尝试。</description>
+    <description>它说明这一次的方法不合适，而不是说明你不行。</description>
   </item>
   <item>
-    <title>散步时，不妨抬头看看</title>
-    <link>https://fujianxinxi.dpdns.org/#walk</link>
-    <guid isPermaLink="false">walk</guid>
-    <pubDate>Thu, 29 Oct 2026 00:00:00 +0000</pubDate>
+    <title>慢下来，才看得见自己走了多远</title>
+    <link>https://fujianxinxi.dpdns.org/#slow</link>
+    <guid isPermaLink="false">slow</guid>
+    <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
     <category>观察</category>
-    <description>熟悉的路并没有变，只是我们偶尔走得太快，错过了它正在发生的细节。</description>
+    <description>我们总在追赶进度，却很少停下来确认方向。</description>
   </item>
   <item>
-    <title>写下今天的一件小事</title>
-    <link>https://fujianxinxi.dpdns.org/#record</link>
-    <guid isPermaLink="false">record</guid>
-    <pubDate>Sun, 25 Oct 2026 00:00:00 +0000</pubDate>
+    <title>休息也是计划的一部分</title>
+    <link>https://fujianxinxi.dpdns.org/#rest</link>
+    <guid isPermaLink="false">rest</guid>
+    <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
     <category>日常</category>
-    <description>不需要写成日记。只要记住一个细节，今天就有了一个可以回来的地方。</description>
+    <description>把自己用坏再修，远比按节奏保养更费时间。</description>
+  </item>
+  <item>
+    <title>你不需要很厉害才开始</title>
+    <link>https://fujianxinxi.dpdns.org/#light</link>
+    <guid isPermaLink="false">light</guid>
+    <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
+    <category>灵感</category>
+    <description>几乎所有开始，都带着一点笨拙。</description>
   </item>
 </channel>
 </rss>
